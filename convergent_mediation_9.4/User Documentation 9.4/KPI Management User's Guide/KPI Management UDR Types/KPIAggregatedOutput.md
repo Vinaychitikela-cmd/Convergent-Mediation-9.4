@@ -1,0 +1,1 @@
+When `aggregated-output` is set to `true` in the service model, the KPI output for each `instancePath` is grouped in the same `KPIAggregatedOutput` UDR. When the value is `false` (default), `KPIAggregatedOutput` will contain a single `KPIOutput` UDR.

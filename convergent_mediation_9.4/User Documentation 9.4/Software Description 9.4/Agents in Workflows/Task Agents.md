@@ -1,0 +1,1 @@
+Task Agents are available for Task Workflows, and are responsible for executing specific procedures. For instance managing data in databases, starting test configuration, and executing shell scripts.

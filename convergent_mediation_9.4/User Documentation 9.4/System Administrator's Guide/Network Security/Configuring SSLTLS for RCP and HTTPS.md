@@ -1,0 +1,1 @@
+The internal protocol RCP and HTTP are used for communication between pico instances. It is recommended that both RCP and HTTP be encrypted with TLS, with or without authentication. For further information about how to set up encryption, see RCP Encryption and HTTP Encryption.

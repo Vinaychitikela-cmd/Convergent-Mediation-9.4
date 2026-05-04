@@ -1,0 +1,1 @@
+The DTK contains some useful components that may be used in the user interface. These components include the `DRUIConfigPanel` which is used to create an input panel for the agent’s configuration class.

@@ -1,0 +1,1 @@
+MediationZone also includes direct support for encoding and decoding JSON data.

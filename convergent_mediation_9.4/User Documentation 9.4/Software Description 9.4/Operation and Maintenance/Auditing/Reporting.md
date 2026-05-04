@@ -1,0 +1,1 @@
+The next coming sections include examples of customized reports that can be generated from statistical Audit data captured by MediationZone. The example reports could easily be made more graphical by using a third party tool.

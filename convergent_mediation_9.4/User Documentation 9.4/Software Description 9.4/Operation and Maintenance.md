@@ -1,0 +1,1 @@
+Operation and maintenance of MediationZone includes managing picos, configuring access rights for different users and groups, and version handling, among other things.

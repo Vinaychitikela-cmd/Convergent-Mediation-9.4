@@ -1,0 +1,3 @@
+For each configuration in MediationZone it is possible to set read, write, and execute permissions. This is done by setting the properties for the configuration. It is also possible to choose if a configuration should be encrypted and protected by a password.
+
+For further information on setting the configuration permissions, see the Common Configuration Buttons and Encryption in Administration and Management in Legacy Desktop.

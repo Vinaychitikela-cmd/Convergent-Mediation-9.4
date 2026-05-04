@@ -1,0 +1,1 @@
+MediationZone also includes direct support for XML Schema definitions. Any XML Schema definition can be directly imported into the system and a corresponding XML decoder/encoder is automatically generated. Using this capability, MediationZone can directly support the translation from/to any XML document.

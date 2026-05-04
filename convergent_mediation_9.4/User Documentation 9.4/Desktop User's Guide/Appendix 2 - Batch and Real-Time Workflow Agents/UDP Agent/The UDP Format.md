@@ -1,0 +1,1 @@
+If UDRs are expected as reply back to the collector from the APL agent, extend the internal format to contain the built-in UDP format.

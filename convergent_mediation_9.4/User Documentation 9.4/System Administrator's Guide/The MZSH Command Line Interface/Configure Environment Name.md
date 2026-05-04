@@ -1,0 +1,3 @@
+The Environment name gets the value from the `mz.name` property. The Environment Indicator on the Desktop will display the value contained within the property. This property can be configured by editing the install.xml during the installation. To change the value after installation, use the topo command as shown below.
+
+You may edit the `mz.name` property using the text editor on the terminal directly. Do not forget to save it before exiting the editor.

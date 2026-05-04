@@ -1,0 +1,1 @@
+MediationZone includes direct support for Protocol buffer format specifications. The Protocol buffer specification can be directly imported into the system and corresponding UDRs and encoder/decoders are generated.

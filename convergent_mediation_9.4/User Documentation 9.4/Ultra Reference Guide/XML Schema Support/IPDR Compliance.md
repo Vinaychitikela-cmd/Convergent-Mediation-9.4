@@ -1,0 +1,1 @@
+MediationZone is fully IPDR compliant. UFDL also supports IPDR compact decoding and encoding. To apply decoding or encoding specify the option `ipdr_compact` in the map definition.

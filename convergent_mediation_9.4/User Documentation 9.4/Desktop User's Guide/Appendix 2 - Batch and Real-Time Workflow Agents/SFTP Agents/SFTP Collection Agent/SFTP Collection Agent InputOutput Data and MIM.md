@@ -1,0 +1,87 @@
+Input/Output Data
+=================
+
+The Input/Output data is the type of data an agent expects and delivers.
+
+The agent produces bytearray types.
+
+MIM
+===
+
+For information about the MIM and a list of the general MIM parameters, see .
+
+Publishes
+---------
+
+  
+
+ 
+
+**MIM Parameter**
+
+**Description**
+
+_Source Filenames_
+
+This MIM parameter contains a list of file names of the files that are about to be collected from the current collection directory.
+
+Note!
+
+When the agent collects from multiple directories, the MIM value is cleared after collection of each directory. Then, the MIM value is updated with the listing of the next directory.
+
+  
+
+_`Source Filenames`_  is of the list<any> type and is defined as a  _header_  MIM context type.
+
+_File Retrieval Timestamp_
+
+This MIM parameter contains a timestamp, indicating when the file transfer starts.
+
+_`File Retrieval Timestamp`_  is of the date type and is defined as a  _header_  MIM context type.
+
+_Source File Count_
+
+This MIM parameter contains the number of files that were available for collection at startup in this instance. The value is static throughout the execution of the workflow, even if more files arrive during the execution. The new files will not be collected until the next execution.
+
+_`Source File Count`_  is of the long type and is defined as a  _global_  MIM context type.
+
+_Source Filename_
+
+This MIM parameter contains the name of the currently processed file, as defined at the source.
+
+_`Source Filename`_  is of the string type and is defined as a  _header_  MIM context type.
+
+_Source Files Left_
+
+This MIM parameter contains the number of source files that are yet to be collected. This is the number that appears in the Execution Manager backlog.
+
+_`Source Files Left`_  is of the long type and is defined as a  _header_  MIM context type.
+
+_Source File Size_
+
+This MIM parameter provides the size of the file that is about to be read. The file is located on the server.
+
+_`Source File Size`_  is of the long type and is defined as a  _header_  MIM context type.
+
+_Source Host_
+
+This MIM parameter contains the name of the host from which files are collected, as defined in the Host field in the Connection tab.
+
+_`Source Host`_  is of the string type and is defined as a  _global_  MIM context type.
+
+_Source Pathname_
+
+This MIM parameter contains the path from where the currently processed file was collected, as defined in the Directory field in the Source tab.
+
+_`Source Pathname`_  is of the string type and is defined as a  _global_  MIM context type.
+
+_Source Username_
+
+This MIM parameter contains the login username to the host from which the file was collected, as defined in the Username field in the Connection tab.
+
+_`Source Username`_  is of the string type and is defined as a  _global_  MIM context type.
+
+Accesses
+--------
+
+The agent does not itself access any MIM resources.

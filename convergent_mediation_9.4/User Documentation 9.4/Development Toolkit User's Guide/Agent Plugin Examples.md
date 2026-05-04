@@ -1,0 +1,1 @@
+You will find several plugin examples in the `<devkit_dir>/examples`directory.

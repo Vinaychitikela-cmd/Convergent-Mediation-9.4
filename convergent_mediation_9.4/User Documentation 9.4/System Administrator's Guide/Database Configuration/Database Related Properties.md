@@ -1,0 +1,1 @@
+MediiationZone will use as many database connections as it finds necessary. If this is not the requested behavior, you can set limits for connections, using system properties. For further information about these properties and their default values, see Database Properties.

@@ -1,0 +1,1 @@
+This section describes how you start and manage the Desktop Launcher, and includes the following subsections:

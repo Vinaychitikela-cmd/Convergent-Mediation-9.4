@@ -1,0 +1,1 @@
+This section describes the event types and their fields and includes the following subsections:

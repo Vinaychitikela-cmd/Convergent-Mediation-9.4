@@ -1,0 +1,3 @@
+Legacy Desktop is a user interface application that enables you to manage, navigate, and monitor MediationZone. With the Legacy Desktop you create workflows. A workflow is a set of agents that are connected to each other and represent a flow of data processing. All the agents in a workflow operate on a specific data type, and most agents need to know the structure, the Input/Output data, of the data in order to operate properly.
+
+This chapter describes applications, features, and settings used in the Legacy Desktop and contains the following sections:

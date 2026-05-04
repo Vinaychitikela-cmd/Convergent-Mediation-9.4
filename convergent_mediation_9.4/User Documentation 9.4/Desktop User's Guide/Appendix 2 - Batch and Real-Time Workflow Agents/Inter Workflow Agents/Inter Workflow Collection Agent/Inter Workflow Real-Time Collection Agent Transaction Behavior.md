@@ -1,0 +1,1 @@
+Although the Inter Workflow real-time collection agent is not transaction safe, it checks if the workflow queue is empty prior to removing the current batch from the storage. If the agent is stopped while there is still data in the workflow queue, the last batch will be collected again once the agent becomes active.

@@ -1,0 +1,1 @@
+For information about basic administration of Couchbase, see the official Couchbase documentation: [https://docs.couchbase.com/home/index.html](https://docs.couchbase.com/home/index.html).

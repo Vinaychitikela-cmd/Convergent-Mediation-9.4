@@ -1,0 +1,1 @@
+When using mzcli, you need to know the execution mechanisms, the options and arguments for the command, as well as the different ways you can set the options. All of this is described in this section.

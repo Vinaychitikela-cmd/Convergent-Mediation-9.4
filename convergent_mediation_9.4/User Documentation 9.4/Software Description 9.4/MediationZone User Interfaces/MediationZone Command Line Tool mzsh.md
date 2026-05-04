@@ -1,0 +1,1 @@
+The Command Line Tool _mzsh_ is a shell that can be used both as a system administration tool and as a Platform client. The _mzsh_ enables you to access different parts of the system depending on if the platform is running or not, or if you are logged in or not.

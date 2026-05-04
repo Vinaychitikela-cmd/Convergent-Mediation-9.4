@@ -1,0 +1,2471 @@
+truetruetruetruetruetruetruetrue
+
+For information about bug fixes in 9.4, see the Bug Fix Appendix.
+
+truetruetruetruetruetruetruetrue
+
+This page describes the bug fixes in 9.4, consecutive service packs, and emergency releases.
+
+If you have problems viewing the bug fixes, you can download the full PDF here.
+
+**Version**
+
+**Case ID**
+
+**Internal ID**
+
+**Components**
+
+**Summary**
+
+9.4.0.0
+
+XE-8795
+
+Ultra
+
+Ultra Does Not Handle Restrictions For Attributes
+
+**Description**
+
+Restrictions for xml attributes no longer work and the UDR field will get `any` type.
+
+**Resolution**
+
+The issue has been fixed.
+
+9.4.0.0
+
+45149 / 47137
+
+XE-8818
+
+MZ Installation
+
+Fully Automatic Installation not Possible
+
+**Description**
+
+During the MZ9 installation, a fully automated process is not possible because the system prompts the user to provide a keystore and update the admin password .
+
+**Resolution**
+
+Support has been added to specify the keystore in install.xml and automate the password change, eliminating the need for manual intervention during installation.
+
+9.4.0.0
+
+40731
+
+XE-9628
+
+MZ Installation
+
+Irrelevant Warning Message Displayed During Installation
+
+**Description**
+
+When running ./setup.sh prepare a number of warning messagages related to the SecurityManager API are displayed, which are not relevant to the user.
+
+**Resolution**
+
+These warning messages have now been suppressed and will not be displayed when running ./setup.sh prepare.
+
+9.4.0.0
+
+41632
+
+XE-10529
+
+Devkit
+
+Not Possible to Open DTK Documentation in Desktop
+
+**Description**
+
+Documentation created for DTK plugins is not reachable in the Desktop, only in the Legacy Desktop.
+
+**Resolution**
+
+Functionality for opening documentation created for DTK plugins in the Desktop has now been implemented.
+
+9.4.0.0
+
+XE-11203
+
+System Log
+
+Updated Default Path for syslog-debug Log File and Improved Configuration Handling
+
+**Description**
+
+The default path for the syslog-debug log file was set to /tmp/syslog/, which caused installation failures on the same machine due to permission issues when different users were involved. Additionally, the syslog-debug file was being created even when the property mz.syslog.debuglogfile.enable was set to false.
+
+**Resolution**
+
+The default path for the syslog-debug log file has been updated to $MZ\_HOME/tmp/syslog, and the syslog-debug file will no longer be created when the property mz.syslog.debuglogfile.enable is set to false.
+
+9.4.0.0
+
+XE-12546
+
+REST API
+
+Incorrect Error Status Codes for Operations REST APIs
+
+**Description**
+
+For Operations REST APIs 404 and 405, the returned error statuses are incorrect.
+
+**Resolution**
+
+This problem has now been fixed and the returned error statuses are correct.
+
+9.4.0.0
+
+XE-12732
+
+Documentation
+
+Missing Workflow Service Documentation Added
+
+**Description**
+
+Documentation for the Workflow Services, Ordered Service, and Supervision Service was missing from the MZ and PE documentation sets.
+
+**Resolution**
+
+Documentation for these services has now been created and added to both the MZ and PE documentation sets.
+
+9.4.0.0
+
+48035
+
+XE-12893
+
+Aggregation
+
+The Aggregation Lock Is Not Always Released When EC Crashes
+
+**Description**
+
+Aggregation using the SQL Storage has problems with aggregation lock handling when connection with the EC is lost. If the workflow does not manage to clean up the lock, then it is not as expected automatically released when the EC has been unregistered or restarted.
+
+**Resolution**
+
+The lock handling has now been fixed so that the SQL Storage follows the same semantics as the File Storage.
+
+9.4.0.0
+
+44676
+
+XE-13508
+
+Workflow UI
+
+Issues with Drawing Routes in Desktop
+
+**Description**
+
+Inconsistent and incorrect workflow route drawing behavior in Desktop.
+
+**Resolution**
+
+Updated the route drawing to provide a smoother route render when agent nodes or control points are moved.
+
+9.4.0.0
+
+44676
+
+XE-13509
+
+Workflow UI
+
+Modifying Workflow Routes Causes the Routes to Become Misplaced
+
+**Description**
+
+Workflow routes saved in Desktop with customized routes are rendered incorrectly.
+
+**Resolution**
+
+This problem has been fixed by adding a start and end point to the routes when the are opened in Desktop for the full route to be drawn properly.
+
+9.4.0.0
+
+44879
+
+XE-13614
+
+Pico
+
+Size of Pico Cache Increases After Upgrade
+
+**Description**
+
+When upgrading, the pico cache folder size becomes larger.
+
+**Resolution**
+
+This problem has been fixed by adding two new properties; mz.picocache.link.use and mz.picocache.link.target.dir, which can be used to control the size of the pico cache folder.
+
+9.4.0.0
+
+XE-13620
+
+MZ Installation
+
+Installation Fails when Using Non-Default Tablespace Values for PostgreSQL
+
+**Description**
+
+Installing MZ with PostgreSQL would fail if custom (non-default) values were set for tablespaces in the install.xml properties install.pg.tb.space.tab and install.pg.tb.space.idx.
+
+**Resolution**
+
+This issue has been resolved. The installer now correctly supports custom tablespace configurations. Users can specify both the tablespace name and storage location using the properties install.pg.tb.space.tab, install.pg.tb.space.tab.location, install.pg.tb.space.idx, install.pg.tb.space.idx.location.
+
+9.4.0.0
+
+44257
+
+XE-13622
+
+Upgrade
+
+Corrupt MZ8 User Data Can Break Upgrade
+
+**Description**
+
+If there are unexpected files and corrupt storage under MZ\_HOME/data/access-control, then this may work fine in MZ8 and be ignored there. However, this information can still break upgrade to MZ9.
+
+**Resolution**
+
+The error handling and robustness of the migration of users and groups have been improved.
+
+9.4.0.0
+
+XE-13885
+
+Audit  
+Vaadin
+
+Add/Edit Table Field List not Displayed in Audit Profile
+
+**Description**
+
+Audit Profile's Add/Edit Table field list is not shown due to the window being too small.
+
+**Resolution**
+
+Corrected the window size to take up more screen space.
+
+9.4.0.0
+
+45099
+
+XE-14078
+
+SAP HANA
+
+Importing Database Profiles from MediationZone 8 Causes Errors
+
+**Description**
+
+A working MZ8 database profile export when imported to MZ9 causes error.
+
+**Resolution**
+
+Fixed the issue to include the extra properties added in the connection string.
+
+9.4.0.0
+
+45423
+
+XE-14263
+
+Desktop Launcher
+
+No Warning in Desktop Launcher when an Untrusted Certificate is Used
+
+**Description**
+
+There is no warning message when an untrusted/self-signed certificate is used in the Desktop Launcher.
+
+**Resolution**
+
+There is now a warning icon with a hovering message visible when untrusted/self-signed certificate is used in Desktop Launcher.
+
+9.4.0.0
+
+XE-14362
+
+Azure 3pp
+
+Vulnerability in Netty
+
+**Description**
+
+A vulnerability has been identified in the current version of reactor-netty-http used.
+
+**Resolution**
+
+To mitigate this vulnerability, reactor-netty-http has been upgraded to 1.1.25.
+
+9.4.0.0
+
+45740
+
+XE-14691
+
+Documentation
+
+Incorrect Description of Postgresql Properties
+
+**Description**
+
+Existing documentation has wrong description for property install.pg.db.name and install.pg.owner.
+
+**Resolution**
+
+Correct documentation for property install.pg.db.name as database name, and install.pg.owner as database schema name.
+
+9.4.0.0
+
+XE-14738
+
+Aggregation  
+REST
+
+RestCycle UDR Results In An Error When Stored In The Aggregation Session UDR
+
+**Description**
+
+In `DRDataInputStream` , an error may occur if the list type is instantiated without a constructor.
+
+**Resolution**
+
+This is resolved by replacing `Arrays.asList()` with `new ArrayList()` to ensure the list is modifiable and avoid potential errors related to immutability.
+
+9.4.0.0
+
+45733
+
+XE-14824
+
+Documentation
+
+Authorization Server Documentation Updated
+
+**Description**
+
+Information regarding enabling and configuration of the authorization server for Authorization Server are contained within two different pages, the Authorization Server Properties page and the Enabling Authorization Server page.
+
+**Resolution**
+
+The two pages are now linked and information populated across either pages are now easily found.
+
+9.4.0.0
+
+XE-14830
+
+Core
+
+Not Possible To Decrypt Configurations With Legacy Encryption
+
+**Description**
+
+Old encrypted configuration that were originally encrypted with the old encryption scheme of MediationZone 8.0 or earlier are not possible to decrypt and view
+
+**Resolution**
+
+It is now possible to decrypt such configuration in the desktop or by using the command line `configuration` command
+
+9.4.0.0
+
+XE-14836
+
+Documentation  
+Ultra
+
+Error Messages for Ultra Definitions Unclear
+
+**Description**
+
+Built-in UDR types cannot be used in Ultra definitions files, and the error messages displayed when a user attempts to add them are not very clear.
+
+**Resolution**
+
+Two error messages have been rewritten to be clearer, and relevant documentation has been updated to elaborate on this.
+
+9.4.0.0
+
+XE-14843
+
+Ultra
+
+Unclear Error Messages in Ultra Definitions Files
+
+**Description**
+
+Built-in UDR types cannot be used in Ultra definitions files, and the error messages displayed when a user attempts to add them are not very clear.
+
+**Resolution**
+
+Two error messages have been rewritten to be clearer, and relevant documentation has been updated to elaborate on this.
+
+9.4.0.0
+
+45986
+
+XE-14962
+
+MZ Installation
+
+PostgreSQL Grant Role Error in Log
+
+**Description**
+
+While executing the Postgres MZDB creation script (postgre\_create\_instance.sh), the script completes successfully. However, an error appears in the mz\_db.log “LINE 1: GRANT mzowner TO ${install.pg.admin};”.
+
+**Resolution**
+
+The issue has been resolved. The install.pg.admin property has now been added to the install.xml file.
+
+9.4.0.0
+
+45577
+
+XE-15008
+
+JSON Decoder
+
+Json UDR Types Do Not Have Backwards Compatible Serializations
+
+**Description**
+
+If either of the two UDR types `json.JsonObject` or `json.JsonArray` are serialized in MZ8, they cannot be read after upgrading to MediationZone 9. This limitation may disrupt the reading of MZTagged data or old aggregation sessions containing UDRs of these types.
+
+**Resolution**
+
+This issue has been resolved by restoring the support for reading these UDR types in MediationZone 9, ensuring proper conversion of old MediationZone 8 data.
+
+9.4.0.0
+
+46012
+
+XE-15009
+
+Desktop Launcher
+
+Desktop Launcher Jar Is Not Signed
+
+**Description**
+
+In contrast to all our other jars, the Desktop Launcher jar is not signed.
+
+**Resolution**
+
+The Desktop Launcher has been updated and is now signed.
+
+9.4.0.0
+
+44096
+
+XE-15117
+
+Devkit  
+Documentation
+
+Incorrect Descriptions of OSGi and Export Packages in Documentation
+
+**Description**
+
+The descriptions of the osgi and exportpackages options are incorrect in the DTK documentation.
+
+**Resolution**
+
+The documentation has now been updated.
+
+9.4.0.0
+
+45577
+
+XE-15165
+
+JSON Decoder
+
+The JSON UDR Types May Be Mapped To Incorrect Class
+
+**Description**
+
+The JSON UDR types `json.JsonObject` and `json.JsonArray` may be mapped to the incorrect classes in validation or generation, causing workflows to become invalid or abort in runtime with `ClassCastException` . This was caused by the fix for XE-15008 introducing alternative incorrect mappings, making the actual class chosen indeterminate.
+
+**Resolution**
+
+The issue has been fixed so that those UDR types now are always mapped to the correct classes.
+
+9.4.0.0
+
+46018
+
+XE-15195
+
+Ultra
+
+Terminators Sometimes Missing Or Duplicated In Encoder Output
+
+**Description**
+
+When you have a list field with a `terminated_by` specification, this is encoded incorrectly for empty lists and the terminator is missing in the output. There are other situations where the specified terminator for a UDR type field can instead be duplicated in the output.
+
+**Resolution**
+
+Encoding of Ultra formats with `terminated_by` specifications have been fixed. There is an optional property `mz.ultra.terminator.backcomp` that can be used to recreate the old behavior for backwards compatibility reasons.
+
+9.4.0.0
+
+46557, 47430
+
+XE-15196
+
+Diameter
+
+Running Diameter Over SCTP not Possible
+
+**Description**
+
+Running Diameter over SCTP does not work anymore.
+
+**Resolution**
+
+This problem has now been fixed and you can run Diameter over SCTP.
+
+9.4.0.0
+
+46201
+
+XE-15198
+
+MZ Installation
+
+Installation Readme Contains Outdated Links
+
+**Description**
+
+The installation readme.txt file contains links that direct users to the outdated installation guide.
+
+**Resolution**
+
+Update the installation readme.txt file with the correct links
+
+9.4.0.0
+
+XE-15215
+
+Web Services
+
+Vulnerability in velocity-engine-core
+
+**Description**
+
+A high-severity vulnerability (CVE-2024-47554) was identified in the velocity-engine-core library.
+
+**Resolution**
+
+We have upgraded velocity-engine-core from version 2.3 to 2.4 to address the vulnerability.
+
+9.4.0.0
+
+XE-15216
+
+Apache Commons
+
+Uncontrolled Resource Consumption Vulnerability
+
+**Description**
+
+The project has updated its dependency on Apache Commons IO from version 2.11.0 to 2.16.1. This update addresses a critical Uncontrolled Resource Consumption vulnerability (CVE-2024-47554) in Apache Commons IO. The vulnerability was found in the org.apache.commons.io.input.XmlStreamReader class, where maliciously crafted input could lead to excessive CPU consumption, causing potential performance degradation or denial of service. The affected versions of Apache Commons IO are from 2.0 to before 2.14.0.
+
+**Resolution**
+
+Upgrading to Apache Commons IO 2.16.1 resolves the vulnerability (CVE-2024-47554) by fixing the issue in the XmlStreamReader class. Users are now protected from the uncontrolled resource consumption problem, and the project benefits from additional security and performance improvements introduced in later versions of the library.
+
+9.4.0.0
+
+XE-15265
+
+Avro
+
+Security Vulnerability in Apache Avro and Apache Commons Compress Libraries
+
+**Description**
+
+There was a security vulnerability (CVE-2024-47561) in Apache Avro where schema parsing in the Java SDK of versions **1.11.3** and earlier allowed for the possibility of arbitrary code execution by malicious actors.
+
+**Resolution**
+
+This vulnerability has now been removed by upgrading Apache Avro from version 1.11.3 to 1.11.4 and Apache Commons Compress from version 1.25.0 to 1.26.1, which also brings the library up-to-date with the latest bug fixes and performance improvements, ensuring better stability.
+
+9.4.0.0
+
+46086
+
+XE-15266
+
+Events
+
+Event Filter Table Does not Allow Custom Values
+
+**Description**
+
+In the Event Notification and Alarm Detection profiles, it was not possible to enter custom values in the Match Value dialogs, and the contents of the dialogs did not resize properly when the dialog was resized.
+
+**Resolution**
+
+The Edit Match Value dialog in the Event Notification profile and the Edit Alarm Condition dialog in the Alarm Detection profile have been enhanced to dynamically resize their contents when the dialog is resized. Additionally, the Edit Match Value dialogs in both profiles now support custom values.
+
+9.4.0.0
+
+46214
+
+XE-15300
+
+Conditional Trace
+
+Conditional Trace Does Not Work for Responses from REST and SAPCC Agents
+
+**Description**
+
+Responses from the REST Client and SAP CC Clients are not included in the traces from Conditional Trace.
+
+**Resolution**
+
+Those agents now support Conditional Trace and both request and response will be included in any produced traces.
+
+9.4.0.0
+
+XE-15412
+
+Ultra
+
+Regenerateconfigs Does Not Regenerate Ultra Encoders
+
+**Description**
+
+The `regenerationconfigs` command does not regenerate Ultra encoder classes. This can cause bug fixes and generation related configuration not to take effect during upgrade or manual calls of `regenerateconfigs` .
+
+**Resolution**
+
+The issue has been fixed and Ultra regeneration is now handled correctly.
+
+9.4.0.0
+
+XE-15462
+
+Workflow Packages
+
+Some Workflow Packages May Be Incomplete
+
+**Description**
+
+When creating a workflow package containing an Ultra encoder, it is possible for the workflow package to be incomplete and be missing some generated Ultra classes. In such cases, if you import that package to a clean system and run it there, the encoder may fail with a `ClassNotFoundException` .
+
+**Resolution**
+
+The issue has been fixed so that workflow package creation will include all necessary Ultra classes.
+
+9.4.0.0
+
+45752
+
+XE-15498
+
+Pico
+
+The PID File Being Removed Can Make Startup Fail
+
+**Description**
+
+If the pid file under MZ\_HOME/log directory is removed during the `mzsh startup` command, then the startup will be reported as failed by mzsh
+
+**Resolution**
+
+The startup handling no longer depends on this file being available while waiting for process startup to complete
+
+9.4.0.0
+
+45515
+
+XE-15500
+
+JSON Decoder
+
+jsonDecodeUdr Does not Handle Invalid Date Strings Correctly
+
+**Description**
+
+The jsonDecodeUdr APL function does not handle invalid date strings correctly for optional date fields. Those optional fields are just set as absent, which should only be done if the field is the JSON null value.
+
+**Resolution**
+
+Now if the date value in JSON is not a valid date, it will get the actual value null, but it is still marked as present.
+
+9.4.0.0
+
+46384
+
+XE-15572
+
+MZSH
+
+Problem Running MZSH Command when Platform Is not Running
+
+**Description**
+
+There was a error running a mzsh command with credentials when platform was not running.
+
+**Resolution**
+
+Now it is possible to run a command with credentials when platform is not running.
+
+9.4.0.0
+
+46392
+
+XE-15573
+
+Documentation  
+HTTPD
+
+Documentation Missing for Property
+
+**Description**
+
+Information is missing in the documentation for the property mz.httpd.security.redirect.
+
+**Resolution**
+
+This problem has now been fixed and documentation added.
+
+9.4.0.0
+
+XE-15601
+
+Conditional Trace
+
+HTTP2 Client Error Response Not Visible In Conditional Trace
+
+**Description**
+
+When you have a workflow using the HTTP2 Client agent configured with “Route Error UDR”, then any such error UDRs are not visible in Conditional Trace.
+
+**Resolution**
+
+The agent support for Conditional Trace has been fixed and all routed UDRs are visible in the trace.
+
+9.4.0.0
+
+46469
+
+XE-15634
+
+Aggregation  
+Ultra
+
+Batch-Based Real-Time Forwarding Agents Cause Excessive Logging When Aborting
+
+**Description**
+
+The “batch-based” realtime forwarding agents cause excessive logging when aborting. There will often be system log entries with messages “Data can't be consumed since agent is in exception state” and also “Agent has been stopped, no further input allowed.”
+
+**Resolution**
+
+Those log entries were uninformative and also redundant since they only happened during aborts and the original abort message is enough. Therefore these extra messages have been removed.
+
+9.4.0.0
+
+45859
+
+XE-15644
+
+Swing Desktop
+
+Execution Manager Detail Views not Persistent for LDAP Users
+
+**Description**
+
+Opened detail views in the execution manager disappear after logging out and logging in again for LDAP-authenticated users.
+
+**Resolution**
+
+The issue is fixed, and LDAP-authenticated user preferences persist between login sessions.
+
+9.4.0.0
+
+46304
+
+XE-15648
+
+Documentation
+
+Removed Workflow Profiler not Documented
+
+**Description**
+
+Information about the deprecated function ‘Workflow Profiler’ was missing in the MediationZone 9.x and UEPE Release notes. The function was removed after version 8.3.
+
+**Resolution**
+
+The function has been added to the ‘Deprecated and removed functionality appendix' document tables. These pages are linked in all Release notes for UEPE and MZ 9.x under the heading ‘Important Information’.
+
+9.4.0.0
+
+45752
+
+XE-15674
+
+Pico
+
+Shutdown Command Returns Too Quickly Without PID File
+
+**Description**
+
+In a situation where the PID file has been removed from the log directory, the `mzsh shutdown` command is not dependable. It will return with success before the process has terminated.
+
+**Resolution**
+
+Shutdown now works without depending on the existence of this file.
+
+9.4.0.0
+
+45469
+
+XE-15702
+
+Documentation  
+Logging
+
+Missing Documentation For Log Forwarding
+
+**Description**
+
+The log forwarding documentation was not ported when the log forwarding feature was implemented.
+
+**Resolution**
+
+The documentation is now available and included in the user documentation.
+
+9.4.0.0
+
+46573
+
+XE-15705
+
+Documentation
+
+Missing Description for System Command Flag
+
+**Description**
+
+The flag \[-l / --local\] was missing from the documentation describing the mzsh command ‘System'. The flag was specifically missing from the sections describing the subcommands, 'start', 'restart', and 'stop’.
+
+**Resolution**
+
+The flag has been added to the document titled ‘System' under the sections describing the 'start,’ 'restart,', and 'stop’ subcommands.
+
+9.4.0.0
+
+44096
+
+XE-15753
+
+Devkit
+
+Package Version Not Validated
+
+**Description**
+
+When doing development toolkit development, the package version is not validated. This can cause problems for osgi packages where the version string must follow the standard.
+
+**Resolution**
+
+The version is now validated when osgi packages are created and when they are committed to the platform.
+
+9.4.0.0
+
+46301
+
+XE-15794
+
+HTTP/2
+
+HTTP2 Client Agent Automatically Appends Cookies From Previous Responses
+
+**Description**
+
+HTTP2 Client agent automatically adds cookies from previous responses to new requests, and there was no way to disable this functionality. In some cases, this behaviour may not align with customer business requirements.
+
+**Resolution**
+
+A checkbox option has been added to the agent, allowing users to disable this behaviour if desired.
+
+9.4.0.0
+
+45097
+
+XE-15802
+
+Documentation
+
+Upgrade Documentation Update For HTTPD Agent With Keystore Settings
+
+**Description**
+
+When the HTTPD agent contains keystore settings, this causes the workflow containing such agents to be deleted when an upgrade is performed.
+
+**Resolution**
+
+The documentation is updated to include the preparation steps for handling the HTTPD agent before the upgrade to prevent the workflow from being deleted when upgrading.
+
+9.4.0.0
+
+46626
+
+XE-15808
+
+Web Desktop
+
+Possible NullPointerException In Desktop
+
+**Description**
+
+In the Configuration Browser, the shortcut key press of Ctrl + Enter results in NullPointerException when no configuration or folder is selected.
+
+**Resolution**
+
+Ignore the shortcut key press when Context Menu is not applicable.
+
+9.4.0.0
+
+46571
+
+XE-15851
+
+APL
+
+Show Definition and Show Usages Greyed Out
+
+**Description**
+
+The Show Definition and Show Usages are sometimes greyed out in the context menu when they should not be.
+
+**Resolution**
+
+The context menu items are now enabled when they should be.
+
+9.4.0.0
+
+46642
+
+XE-15882
+
+Events  
+Workflow Packages
+
+Events not Detected after Export as Workflow Package
+
+**Description**
+
+When exporting an Event Notification using a customer event type as a Workflow Package, it cannot detect the events in the system. You will get errors when opening the Event Notification.
+
+**Resolution**
+
+This problem has now been fixed and the events should be found in the system after an export as a Workflow Package.
+
+9.4.0.0
+
+46643
+
+XE-15920
+
+Realtime Batch
+
+BatchRT Disk Forwarding Volume UDRs closing criteria not working
+
+**Description**
+
+If the Disk agent detects the input type as bytearrray, it does not bother to count the number of UDRs consumed and also no checking for file closing criteria in terms of UDR count. Therefore the Volumes (UDRs) criterion configured on the Disk agent will never be met.
+
+**Resolution**
+
+Modified the algorithm so that it supports both the byte count and UDR count while checking for file closing criteria.
+
+9.4.0.0
+
+XE-15928
+
+Devkit
+
+pcreate Cannot be Used with the -osgi Argument
+
+**Description**
+
+When running the pcreate command for DevKit packages with the -osgi argument set to true, it fails.
+
+**Resolution**
+
+This problem has now been fixed and the pcreate command can be used with the -osgi argument. The documentation and help text for the -osgi, -exportpackages, and -exported arguments have also been updated to clarify this a bit.
+
+9.4.0.0
+
+46650
+
+XE-15942
+
+Configuration Browser
+
+Right-click Option Applies to the Wrong Element
+
+**Description**
+
+When right-clicking on a different element than the element with a selected check box, the action selected will be applied to the element with the check box selected and not the right-clicked element.
+
+**Resolution**
+
+This problem has now been fixed and the action selected will be applied to the right-clicked element.
+
+9.4.0.0
+
+46649
+
+XE-15943
+
+Vaadin
+
+Element in Focus not Higlighted
+
+**Description**
+
+When navigating the interface using the keyboard, the element with current focus is not highlighted, which make keyboard navigation hard.
+
+**Resolution**
+
+This problem has now been fixed and a border will indicate the selected element in focus.
+
+9.4.0.0
+
+46634
+
+XE-15944
+
+Compression/Decompression
+
+Decompressor Agent may Cause Thread Leaks
+
+**Description**
+
+Workflows using the Compressor or Decompressor agents may leak threads. The internal compression worker threads are correctly cleaned up in all cases.
+
+**Resolution**
+
+All threads are now stopped when the workflow is stopped, and there will never be more than one running worker thread per running workflow and agent.
+
+9.4.0.0
+
+46715
+
+XE-15980
+
+Vaadin  
+Web Desktop
+
+Inconsistent Behavior when Accessing Non-Existing Endpoints
+
+**Description**
+
+When using the URL to navigate to a non-existing desktop endpoint, you are redirected to the main page, while doing the same for a non-existing configuration endpoint, an empty New Configuration page is displayed, which is inconsistent.
+
+**Resolution**
+
+This problem has now been fixed, and the behaviour is consistent. You will be redirected to the main page.
+
+9.4.0.0
+
+46705
+
+XE-16042
+
+Git Support
+
+Git-backed System Export creates merge commits as different user
+
+**Description**
+
+If newer commits are in the remote repo, System Exporter will perform a git pull while exporting the configuration. System Exporter uses the author information from the git config while merging the commits instead of the MediationZone user who conducts the system export.
+
+**Resolution**
+
+The author information has been updated to use the MediationZone user who conducts the system export.
+
+9.4.0.0
+
+46750
+
+XE-16043
+
+Pico Management/Viewer
+
+Picos Marked For Shutdown Not Shown as Such
+
+**Description**
+
+When using the mzsh command pico -mark\_for\_shutdown, the affected pico was not displayed as "Marked For Shutdown" in the Pico Viewer in the Legacy Desktop.
+
+**Resolution**
+
+The Pico Viewer in the Legacy Desktop has been updated to correctly display the "Marked For Shutdown" state. Additionally, both the Pico Viewer and Pico Management in the Desktop have been updated to show the "Marked For Shutdown" state in the table.
+
+9.4.0.0
+
+46753
+
+XE-16046
+
+MZSH
+
+Updated Exit Code for MZSH Command
+
+**Description**
+
+When running mzsh pico -mark\_for\_shutdown with incorrect argument, exit code 5, unexpected error is returned even though this is not unexpected.
+
+**Resolution**
+
+This problem has now been fixed and exit code 1 is returned for incorrect argument.
+
+9.4.0.0
+
+46782
+
+XE-16052
+
+Documentation  
+Oracle Database
+
+Incorrect Documentation for Setting Up Oracle RAC
+
+**Description**
+
+The steps for setting up an Oracle RAC connection in the documentation are incorrect.
+
+**Resolution**
+
+The documentation has now been updated to describe the correct steps.
+
+9.4.0.0
+
+46746
+
+XE-16053
+
+Conditional Trace
+
+Conditional Trace Only Started Traces From Collector Agents
+
+**Description**
+
+Conditional Trace could not create new traces except for collector agents. That means that if some UDR matching the filter is created in some other type of agents, this will not be caught in the trace.
+
+**Resolution**
+
+The filter rules will now be checked against all routed data in the workflow
+
+9.4.0.0
+
+XE-16060
+
+Pico Management/Viewer
+
+Empty Containers Are Not Available In UI
+
+**Description**
+
+If you have a container which contains no picos, then this is not visible in the Pico Management.
+
+**Resolution**
+
+The issue has been fixed and you can now for example add a new pico to the empty container in Pico Management.
+
+9.4.0.0
+
+46795
+
+XE-16066
+
+Data Veracity
+
+Large Data Sets in Data Veracity Using PostgreSQL Causes EC to Shutdown
+
+**Description**
+
+Large data collection in Data Veracity causes execution context to shutdown with PostgreSQL.
+
+**Resolution**
+
+Configured a fetch size to the statement to retrieve data by batches for PostgreSQL.
+
+9.4.0.0
+
+XE-16080
+
+Compression/Decompression
+
+Decompressor Agent Aborts When No Batch Is Processed
+
+**Description**
+
+In a scenario where a batch workflow with a Decompressor agent has no input data, the agent may abort with a NullPointerException.
+
+**Resolution**
+
+The issue has been fixed.
+
+9.4.0.0
+
+XE-16116
+
+Kafka
+
+Vulnerability in Apache Kafka
+
+**Description**
+
+A vulnerability, CVE 2024-31141 was detected in the Apache Kafka version used.
+
+**Resolution**
+
+Apache Kafka has now been upgraded to 3.8.0 to removed this vulnerability.
+
+9.4.0.0
+
+48343
+
+XE-16161
+
+Upgrade
+
+Execution Container Does not Execute topo setupremote During Installation or Upgrade
+
+**Description**
+
+During the installation or upgrade of an execution container, the topo setupremote command is not executed automatically.
+
+**Resolution**
+
+The property install.str.remote.enabled has been ported to the MZ9 install.xml file.
+
+9.4.0.0
+
+46746
+
+XE-16327
+
+Conditional Trace
+
+Conditional Trace Can Not Filter On UDR Sub Types
+
+**Description**
+
+The Conditional Trace UDR field filtering logic can not filter on all fields. For example if a UDR field has a value that is of a sub type of the declared field value, then fields in the sub type are not accessible in the configuration.
+
+**Resolution**
+
+A new sub field configuration field has been introduced to allow for filtering on any composite field name.
+
+9.4.0.0
+
+46884
+
+XE-16330
+
+Liquibase
+
+Install/Upgrade Fails Due to Permission Issues
+
+**Description**
+
+Fail to install/upgrade if JDBC user does not have access to create Public Synonyms when using Oracle as System DB.
+
+**Resolution**
+
+No Public Synonyms are created during installation/upgrade.
+
+9.4.0.0
+
+XE-16331
+
+Documentation
+
+Webserver Properties Undocumented
+
+**Description**
+
+There are two properties that can be used to configure the webserver for Desktop that are not documented; ui.webserver.port and ui.webserver.host.
+
+**Resolution**
+
+These properties have now been documented
+
+9.4.0.0
+
+46777
+
+XE-16350
+
+Pico
+
+EC Group Members Not Added Automatically During System Import
+
+**Description**
+
+During System Import using an MZ8 export of EC Group, the `pico.group` property of member ECs was not updated.
+
+**Resolution**
+
+The System Import has been updated to ensure that the `pico.group` property of member ECs is correctly updated when using an MZ8 export of the EC Group.
+
+9.4.0.0
+
+46893
+
+XE-16372
+
+Core
+
+System Log Incorrectly Reports License Violation Error
+
+**Description**
+
+The license entry “Distributed Storage” is not included in the feature and so is not detected as licensed by the license server, even though it is enabled in the system as a dependent package. This can cause incorrect license violation messages in the system log.
+
+**Resolution**
+
+The feature mapping has been corrected so that the system is correctly identifying this package as licensed.
+
+9.4.0.0
+
+XE-16374
+
+Workflow Packages
+
+Ordered Routing Does not Work in Workflow Packages
+
+**Description**
+
+When a workflow with the workflow strategy Ordered Routing selected is exported as a workflow package, the workflow aborts when run in the package.
+
+**Resolution**
+
+This problem has now been fixed and workflows with Ordered Routing selected will run as expected in a workflow package.
+
+9.4.0.0
+
+46963
+
+XE-16486
+
+Pico
+
+Unreachable ECs Block Startup Even When Known Not Running
+
+**Description**
+
+In some error scenarios where an EC process has unexpectedly died, the EC may end up as Unreachable and block restart of the process
+
+**Resolution**
+
+Now the mzsh “shutdown”, “kill”, and “startup” commands should try to synchronize state with the platform if it is locally known.
+
+9.4.0.0
+
+46965
+
+XE-16503
+
+Swing Desktop  
+Workflow Group
+
+Renamed Workflows not Updated in Workflow Groups
+
+**Description**
+
+Renamed invalid workflow not updated when running the wfgrouplist command.
+
+**Resolution**
+
+Fixes so that invalid workflow will correctly update the configuration to the system.
+
+9.4.0.0
+
+46990
+
+XE-16533
+
+External References  
+Parquet
+
+External Reference not Working for Parquet
+
+**Description**
+
+Validating a Parquet profile with a schema configured in an External Reference configuration results in a null error.
+
+**Resolution**
+
+The support for External Reference has been fixed for Parquet Profile.
+
+9.4.0.0
+
+46998
+
+XE-16567
+
+Workflow Bridge
+
+Workflow Bridge Causes Workflow to Remain in Running State
+
+**Description**
+
+In some cases, if a cancel batch command is followed by an abort, the workflow may continue running and needs to be stopped using immediate mode.
+
+**Resolution**
+
+The issue was caused by incorrect handling of threads during the stop process. The thread handling has now been fixed, enabling the workflow to correctly shutdown.
+
+9.4.0.0
+
+47064
+
+XE-16584
+
+Configuration Browser
+
+Looping Error in Desktop
+
+**Description**
+
+When closing multiple unsaved tabs at once, the Desktop client throws a StackOverflowError in an endless loop.
+
+**Resolution**
+
+A fix has been implemented, and unsaved tabs on the Desktop client can now be closed in bulk without error.
+
+9.4.0.0
+
+46903
+
+XE-16594
+
+External References
+
+External Reference Field Incorrectly Editable
+
+**Description**
+
+The Value Type field in External Reference is editable when user don´t have access right to save the profile.
+
+**Resolution**
+
+Value Type field is now not editable when user don´t have permission to change it.
+
+9.4.0.0
+
+46996
+
+XE-16606
+
+Web Desktop
+
+Pico Management Ignores Custom Template Prefix When Creating Pico
+
+**Description**
+
+When creating a new pico in Pico Management using a custom template, the custom template prefix was not applied to the resulting pico configuration. Instead, the default template prefix was used, causing a template mismatch.
+
+**Resolution**
+
+Pico Management has been updated to correctly apply the custom template prefix when creating a new pico.
+
+9.4.0.0
+
+47081, 47073
+
+XE-16611
+
+Oracle Database
+
+Maximum Number of Open Cursors Reached Using Oracle
+
+**Description**
+
+ORA-01000 observed in platform installed with Oracle system database. This issue was partially fixed on 9.3.1.0, the impacted area was more than what was initially seen from the java stacktrace.
+
+**Resolution**
+
+We apply the fixes to all database classes and all issues, ORA-01000 no longer occurs.
+
+9.4.0.0
+
+47061
+
+XE-16630
+
+SQL
+
+SQL Collection Fails to Select from Large Tables
+
+**Description**
+
+Workflow aborted with out of memory exception whenever SQL Collection agent select from a super large database table no matter what result set size is configured. The result set size property seems like not taking effect at all as the SQL Collection agent appears to be trying to load the whole table all at once.
+
+**Resolution**
+
+Set the number of rows to fetch from the database based on the result set size prior to prepare statement execution.
+
+9.4.0.0
+
+47144
+
+XE-16666
+
+Documentation
+
+Missing Documentation for JSON Format Function
+
+**Description**
+
+The JSON Format function was missing from the MZ 9.x documentation.
+
+**Resolution**
+
+The JSON Format function has been updated in the 'JSON Encoding Functions' section for all MZ 9.x doc versions.
+
+9.4.0.0
+
+47136
+
+XE-16668
+
+MZ Installation
+
+PostgreSQL Script Cannot Be Used Non-Interactively
+
+**Description**
+
+Executing PostgreSQL initialization script will prompt user for admin password which prevents user from using automation tools.
+
+**Resolution**
+
+Added admin password property in install.xml to allow the script to be executed without the prompt.
+
+9.4.0.0
+
+47066
+
+XE-16682
+
+Web API
+
+System Task Workflows Not Available Through Operations API
+
+**Description**
+
+While retrieving workflow status information, the workflows under “System Task” are excluded.
+
+**Resolution**
+
+Modified the filtering so that it retrieves the workflows under “System Task”.
+
+9.4.0.0
+
+SF47132
+
+XE-16709
+
+Encoder
+
+Terminator Character Removed From Field Value In Ultra Encoding
+
+**Description**
+
+When encoding for example a simple string field with a value which ends in the same character as is used as terminator, then this character is removed from the output. This can break encodings for some CSV formats. This is a change that was introduced in the fix for \[https://digitalroute.atlassian.net/browse/XE-15195|https://digitalroute.atlassian.net/browse/XE-15195|smart-link\].
+
+**Resolution**
+
+Now, the character is not removed from the value for simple fields (as opposed to list or record type fields). The output is the same as in earlier product versions.
+
+9.4.0.0
+
+45805
+
+XE-16710
+
+Documentation  
+PCC
+
+Read Operation not Mentioned in Documentation for PCC Errors
+
+**Description**
+
+In the documentation for pccLastERrorCode and pccLastErrorMessage, the read operation is not mentioned among the operations you can retrieve error codes for.
+
+**Resolution**
+
+The documentation has now been updated to mention the read operation as well.
+
+9.4.0.0
+
+47037
+
+XE-16711
+
+Pico Management/Viewer
+
+Incorrect Error Status for mzsh pico -view
+
+**Description**
+
+The mzsh pico -view command will display an error status if a critical error occurs in Pico. By default, the critical error log is located in the $MZ\_HOME directory as {pico\_name}\_criticalerror.log.
+
+**Resolution**
+
+Even after the issue causing the critical error is resolved, the error will persist in the pico -view output until the critical error log file is renamed or removed. Navigate to the $MZ\_HOME directory and rename or remove the {pico\_name}\_criticalerror.log file. Once this is addressed, the error status in the pico -view command will disappear.
+
+9.4.0.0
+
+XE-16724
+
+SSO
+
+Unclear Error Message at Login
+
+**Description**
+
+When trying to login to Desktop with a user not associated with an access group, the error message does not tell you what the problem is.
+
+**Resolution**
+
+The error message has now been updated to tell the user why login is not possible.
+
+9.4.0.0
+
+46997
+
+XE-16726
+
+Analysis
+
+CancelBatch Throws Exception when Using Thread Buffer
+
+**Description**
+
+When executing batch workflows with thread buffer enabled, an exception is thrown when cancelBatch is called.
+
+**Resolution**
+
+This problem has now been fixed and an exception will not be thrown when cancelBatch is called.
+
+9.4.0.0
+
+47325
+
+XE-16851
+
+Web Desktop
+
+Shortcut Keys Do not Work
+
+**Description**
+
+When using the Ctrl+Enter shortcut key combination to open a popup menu, nothing happens regardless if something is in focus or not.
+
+**Resolution**
+
+This problem has been fixed and the popup menu opens as expected when using the shortcut keys.
+
+9.4.0.0
+
+47094
+
+XE-16857
+
+ECS
+
+Missing DB Indexes ImpactS ECS Performance
+
+**Description**
+
+There were 3 indexes missing in MZ 9 ECS tables.
+
+**Resolution**
+
+Re-create the missing indexes.
+
+9.4.0.0
+
+47241
+
+XE-16876
+
+MZ Installation
+
+Archive Cleaner too Slow
+
+**Description**
+
+An index on the archive\_mims table is missing in MediationZone 9.x.
+
+**Resolution**
+
+Added the index to improve SQL performance.
+
+9.4.0.0
+
+47421
+
+XE-16900
+
+Shared Table Profile
+
+Column Handling for Oracle NUMERIC Differes Between Versions
+
+**Description**
+
+Oracle NUMERIC column handling when using the Shared DB profile in MZ 9.3 differs from previous versions. The method of creating the table cell has been revised.
+
+**Resolution**
+
+A new property has been created: **‘mz.inmemory\_table.bigdecimal.creation.revised’** . It gives you the option to choose between the new and old methods for creating the table cell.
+
+9.4.0.0
+
+XE-16908
+
+SAP RFC Profile
+
+Inconsistent Warning Messages when Stopping Workflows
+
+**Description**
+
+When clicking ‘stop’ on a running workflow containing multiple SAP RFC Processor agents, the following warning message appears intermittently in the System Log. “Workflow has triggered stop without a stop signal from the user, a potential error could have occurred." This message is only meant for aborted workflows and should not appear when the workflow is manually stopped.
+
+**Resolution**
+
+The logic for determining when to dispatch warning messages has been corrected, ensuring the message is not shown when the workflow is manually stopped.
+
+9.4.0.0
+
+XE-16922
+
+System Import/Export
+
+Systemimport Does Not Update Access Group Permissions
+
+**Description**
+
+When importing a configuration using System Import, permissions were not updated even if the Preserve Permissions option was unchecked (in Desktop) or the \_-pp | -preservepermissions\_ parameter was not used.
+
+**Resolution**
+
+This issue has been fixed. Now, importing a configuration updates its permissions unless the Preserve Permissions option is selected or the \_-pp | -preservepermissions\_ parameter is used.
+
+9.4.0.0
+
+XE-16924
+
+Upgrade
+
+Pico Groups Defined In STR In MZ8 Are Not Migrated
+
+**Description**
+
+If in MZ8, an EC was connected to a pico group using the `settings` section of the STR configuration, then the association between that EC and the group will be lost when upgrading to MZ9.
+
+**Resolution**
+
+This situation is now correctly handled, and the EC will still be assigned to the group after the upgrade.
+
+9.4.0.0
+
+47065
+
+XE-16952
+
+REST API
+
+Operations REST Interface Displays Null
+
+**Description**
+
+Operations REST Interface displaying null values when certain install.xml properties relating to host address are empty.
+
+**Resolution**
+
+Retrieve the appropriate host address in order to display the correct values.
+
+9.4.0.0
+
+XE-16958
+
+Snowflake
+
+Vulnerability in Snowflake
+
+**Description**
+
+A vulnerability has been identified in the current version of Snowflake being used.
+
+**Resolution**
+
+To mitigate this vulnerability, Snowflake has been upgraded to 3.22.
+
+9.4.0.0
+
+47472, 48193
+
+XE-16962
+
+Amazon Redshift
+
+Potential SQL Injection Risk Using DB Profile with Redshift
+
+**Description**
+
+A SQL injection–like issue may occur when using a DB Profile with an Amazon Redshift database in simple query mode (where parameter values are directly inlined into the SQL query). Under specific conditions, this could lead to unintended SQL execution.
+
+**Resolution**
+
+This vulnerability has been mitigated by updating the Redshift JDBC driver to a patched version.
+
+9.4.0.0
+
+47585
+
+XE-16979
+
+SAP RFC Profile
+
+Scrollbar Missing in SAP RFC Profile
+
+**Description**
+
+In Legacy Desktop, the scrollbar does not appear when SAP RFC profile opened in smaller display size. This causes some of the content invisible to the user.
+
+**Resolution**
+
+The scrollbar has now been added to SAP RFC profile whenever it is opened in smaller display size in Legacy desktop.
+
+9.4.0.0
+
+47614
+
+XE-17036
+
+Documentation  
+Topo
+
+Topo reset --from Flag Does not Handle Invalid Source Registry
+
+**Description**
+
+Topo reset command "--from" parameter doesn't handle invalid source registry.
+
+**Resolution**
+
+The command is now updated to print more explanatory messages.
+
+9.4.0.0
+
+47611
+
+XE-17058
+
+Topo
+
+The topo reset Command Removes Registry
+
+**Description**
+
+The “topo reset” command removes the .active registry when there is an issue with the atomic move.
+
+**Resolution**
+
+The command has now been amended to avoid the removal of .active directory.
+
+9.4.0.0
+
+XE-17067
+
+MZSH  
+Topo
+
+Commands Missing in mzsh help Command Output
+
+**Description**
+
+The mzsh \_topo\_ and \_system\_ commands are missing from the list when running the \_help\_ command.
+
+**Resolution**
+
+The mzsh \_topo\_ and \_system\_ commands have been included in the output of \_help\_ to ensure that they can be found and used correctly.
+
+9.4.0.0
+
+47229
+
+XE-17108
+
+Data Veracity
+
+Error may Occur when Searching for Data Veracity Error Codes
+
+**Description**
+
+Searching in Data Veracity Error codes may hit error if the error codes is import from MZ8.
+
+**Resolution**
+
+Handling the error and prevent throwing java error stack trace to user.
+
+9.4.0.0
+
+XE-17117
+
+Vaadin
+
+Agent's Properties Not Visible In Workflow Properties
+
+**Description**
+
+When a new agent is added to the Workflow Editor in Desktop, its properties are not visible in Workflow Properties until the agent configuration has been opened and saved.
+
+**Resolution**
+
+The agent’s properties are now visible in Workflow Properties immediately after adding it to a workflow, without the need to configure the agent.
+
+9.4.0.0
+
+XE-17129
+
+Netty
+
+Vulnerability in Netty Library
+
+**Description**
+
+The CVE, CVE-2025-24970, has been detected in Netty Library from version 4.1.91.Final through to 4.1.117.Final.
+
+**Resolution**
+
+The Netty library used by MZ has been updated to 4.1.118.Final where the CVE has been fixed.
+
+9.4.0.0
+
+47627
+
+XE-17166
+
+Access Control
+
+White Spaces Allowed in Passwords
+
+**Description**
+
+There are missing white spaces validation on web desktop and mzsh change-password.
+
+**Resolution**
+
+White space validation is now added.
+
+9.4.0.0
+
+48070
+
+XE-17168
+
+Access Control
+
+System Log Logging Group Assignments
+
+**Description**
+
+System log does not log group assignments to SSO and non-SSO users.
+
+**Resolution**
+
+Add the additional system logging during any groups changes for SSO and non-SSO users.
+
+9.4.0.0
+
+47635
+
+XE-17174
+
+SAP CC
+
+Workflows Using SAP CC with TLS Get Stuck
+
+**Description**
+
+This issue might occur when running workflows using the SAP CC Online agent or the SAP CC Batch agents. In cases where the SAP CC API execution is blocked while attempting to establish a TLS connection with an SAP CC Server, the workflow using the SAP CC agent will wait indefinitely, remaining stuck in the Loading status. Additionally, the stuck workflow will not respond to stop attempts (e.g., clicking Stop in the Workflow Monitor). Subsequent workflows using the same SAP CC agent on the same Execution Context will also become stuck in the Loading status. To work around this issue, you can either restart the Execution Context or execute the workflow using the same SAP CC agent on a different Execution Context.
+
+**Resolution**
+
+This fix ensures the blocked workflow is aborted after the timeout duration specified in the SAP CC agent settings. Once aborted, the workflow can be retried without restarting the Execution Context or switching to a different Execution Context.
+
+9.4.0.0
+
+XE-17179
+
+Core
+
+Vulnerabiltiy in json-smart Library
+
+**Description**
+
+The current version of json-smart (2.5.0) has a vulnerability that can allow attackers to trigger DoS with malicious input. This vulnerability can easily be exploited over a network without privileges and low complexity.
+
+**Resolution**
+
+The json-smart library is upgraded to 2.5.2 which does not have this vulnerability.
+
+9.4.0.0
+
+XE-17198
+
+Workflow Bridge
+
+Workflow Bridge Fails when Using Synchronous Routing
+
+**Description**
+
+When using synchronous route on workflow bridge collector while the workflow with the workflow bridge forwarder is also in the same execution context, decoding failed on the collector end.
+
+**Resolution**
+
+Workflow bridge collector runs on the correct thread that resolves this issue.
+
+9.4.0.0
+
+47477
+
+XE-17209
+
+UI Builder
+
+UI Builder Agent has Hardcoded Links
+
+**Description**
+
+UI Builder Icon component previously needed internet access to download icons.
+
+**Resolution**
+
+An alternative library is now bundled with the product, which works when no internet access is available.
+
+9.4.0.0
+
+47789
+
+XE-17251
+
+Web Desktop
+
+No Available Downloads Causes Exception
+
+**Description**
+
+When there are no resources to download you will get an error message when clicking on the Download option in Desktop.
+
+**Resolution**
+
+This problem has now been fixed, and you will not get an error message.
+
+9.4.0.0
+
+XE-17280
+
+Core
+
+Excessive Usage of PermGen Space
+
+**Description**
+
+In some cases, references to old classloaders are kept too long, leading to excessive usage of PermGen space, since the garbage collector can not remove unused classes. This affects both platform and Execution Context processes.
+
+**Resolution**
+
+The issue has been fixed and PermGen space usage has been reduced
+
+9.4.0.0
+
+45740
+
+XE-17282
+
+Documentation  
+Postgres Database
+
+Incorrect Documentation for Schema Ownership
+
+**Description**
+
+The documentation does not include that a schema with the same name as `mz.jdbc.user` is created and owned by `mz.jdbc.user` , similar to the `install.pg.owner` schema.
+
+**Resolution**
+
+The documentation now indicates that a schema named after `mz.jdbc.user` is created and owned by `mz.jdbc.user` .
+
+9.4.0.0
+
+48111
+
+XE-17409
+
+Pico Management/Viewer
+
+Pico Management Requires Administrator Access
+
+**Description**
+
+The Pico Management requires Administrator rights to start, stop, or edit.
+
+**Resolution**
+
+It is now enough to have the Pico Management Write Access rights.
+
+9.4.0.0
+
+47959
+
+XE-17470
+
+SAP RFC Profile
+
+SAP RFC Profile Invalid Caching After Connection Failure
+
+**Description**
+
+When the agent aborts due a connection failure due to invalid login credentials, the configuration information that was cached is not cleaned up properly. Even after correcting the login credentials, the invalid cache will prevent a successful connection.
+
+**Resolution**
+
+Add error handling in the connection failure scenario to perform clean up on the cache to remove the incorrect login credentials.
+
+9.4.0.0
+
+XE-17472
+
+Workflow UI
+
+Improved Color Contrast in Workflow Editor
+
+**Description**
+
+In Workflow Editor, agent and route names appeared small and were difficult to read, impacting user readability and overall experience.
+
+**Resolution**
+
+Enhanced visual clarity has been implemented by adjusting color contrast, opacity, and font weight for both light and dark modes. In light mode, to differentiate between agent and route names, agent names are now displayed with a border, while route names remain without.
+
+9.4.0.0
+
+XE-17519
+
+Configuration Browser
+
+Subfolders Causes ClassCastException on Configuration Update
+
+**Description**
+
+If you have subfolders enabled, any configuration update can cause exceptions in Configuration Browser.
+
+**Resolution**
+
+This problem has now been fixed, and the Configuration Browser handles updates correctly even with subfolders enabled.
+
+9.4.0.0
+
+XE-17528
+
+Documentation Generator
+
+Configurations With Large Documentation Can Not Be Saved Or Imported
+
+**Description**
+
+There is a fairly small size limit on the documentation that can be added to a configuration. If the documentation is too large, then the configuration will fail to save. This also impacts system import and upgrade from MediationZone 8.3 or earlier.
+
+**Resolution**
+
+The database schema has been changed and the documentation is now saved in a CLOB field.
+
+9.4.0.0
+
+XE-17543
+
+SSO
+
+Removing State Parameter Prevents SSO Login
+
+**Description**
+
+Login with SSO throw an exception if the URL parameter \_state\_ was removed by the Identity Provider.
+
+**Resolution**
+
+This is now corrected, and it is accepted that the Identity Provider removes the \_state\_ parameter if it is empty.
+
+9.4.0.0
+
+XE-17547
+
+Configuration Browser
+
+Improved Folder Selection in Configuration View
+
+**Description**
+
+Previously, the only way to select all configurations within a folder in the Configuration view was by using keyboard navigation (arrow down to the folder and press space). This method was not intuitive, and there was no way to achieve the same result by clicking.
+
+**Resolution**
+
+It is now possible to select all configurations within a folder by clicking on the folder in the Configuration view. All subfolders are automatically included in the selection.
+
+9.4.0.0
+
+XE-17600
+
+MZ Installation  
+SAP HANA
+
+Platform Fails to Start During Installation Using SAP HANA with TLS
+
+**Description**
+
+During the installation of MZ with SAP HANA database using one-way TLS, the platform failed to start and throw the following error: “SAP DBTech JDBC: Cannot create key store of type . not found”.
+
+**Resolution**
+
+This issue has been resolved. The installation process now successfully completes with SAP HANA TLS enabled.
+
+9.4.0.0
+
+XE-17601
+
+Kafka
+
+The Kafka Collector Sets The Key Field Incorrectly
+
+**Description**
+
+The new Kafka collector sets the `key` value in the `KafkaRecord` UDR to the value instead of the key.
+
+**Resolution**
+
+The `KafkaRecord` fields are not populated correctly.
+
+9.4.0.0
+
+XE-17727
+
+Vaadin
+
+Error in Filename Template tab
+
+**Description**
+
+An error occurred when clicking a row in the MIM table on the \_Filename Template\_ tab in agents such as Disk and SFTP.
+
+**Resolution**
+
+This issue has been fixed. Clicking a row in the MIM table on the \_Filename Template\_ tab no longer causes an error.
+
+9.4.0.0
+
+XE-17798
+
+Execution Manager
+
+Expand/Collapse All Buttons Missing in Detail View
+
+**Description**
+
+The Workflow Groups shown in the Detail Views tab in the Execution Manager are collapsed by default, and there are no options to ‘Expand All’ or ‘Collapse All’.
+
+**Resolution**
+
+‘Expand All’ and ‘Collapse All’ buttons have been added to the Detail View tab in the Execution Manager.
+
+9.4.0.0
+
+XE-17799
+
+System Log
+
+Missing Workflow Column In Desktop System Log View
+
+**Description**
+
+The System Log view on the desktop is missing the Workflow column that displays which workflow the error originated from. The column is visible on the legacy desktop.
+
+**Resolution**
+
+The Workflow column is now visible in the System Log view on the desktop.
+
+9.4.0.0
+
+XE-17808
+
+Audit
+
+Validation Error on Audit in Workflow Properties
+
+**Description**
+
+The validation of workflows involving multiple audit tables was found to be invalid.
+
+**Resolution**
+
+Removed the invalid validation that cater for one table.
+
+9.4.0.0
+
+XE-17815
+
+Audit
+
+Changes to Audit in Workflow Properties not Updated
+
+**Description**
+
+Changes in Workflow Properties Audit tab is not reflected on web desktop, but on legacy desktop.
+
+**Resolution**
+
+Fix the display issue on Workflow Properties Audit tab, it is now showing latest changes.
+
+9.4.0.0
+
+XE-17847
+
+ECS
+
+Option Today is Missing in Period List
+
+**Description**
+
+Period list is not having Today as one of the option
+
+**Resolution**
+
+Added back "today" to period list
+
+9.4.0.0
+
+XE-17954
+
+Configuration Browser
+
+Option New Folder Missing in Menu
+
+**Description**
+
+The New Folder option was missing from the right-click menu when subfolders were enabled. Right-clicking a folder should show the New Folder option in this case.
+
+**Resolution**
+
+The New Folder option has been restored to the right-click menu. It now appears correctly when subfolders are enabled.
+
+9.4.0.0
+
+XE-18010
+
+GTP' LGU+
+
+NPE when Editing GTP LGU Agents
+
+**Description**
+
+A null pointer exception occurs when adding GTP agents to a workflow and trying to edit them.
+
+**Resolution**
+
+The agent can now be updated as required without any exceptions.
+
+9.4.0.0
+
+XE-18021
+
+Workflow UI
+
+Loss Of User Input In Invalid Agent Configuration
+
+**Description**
+
+When exiting the agent configuration dialog with partial or incomplete fields, no user input will be saved for the configuration when you reopen the agent’s configuration dialog.
+
+**Resolution**
+
+Any changes done on the agent configuration dialog will now be saved as is when exiting the dialog.
+
+9.4.0.0
+
+XE-18268
+
+Kafka, Documentation
+
+Incorrect license check in Kafka agents
+
+**Description**
+
+An incorrect license check in the new Kafka agents caused error messages in the logs.
+
+**Resolution**
+
+This issue has been resolved. The Kafka agents no longer generate these error messages, as license validation is now correctly handled by the CodeServer.
+
+9.4.0.1
+
+XE-18326
+
+Kafka
+
+Kafka agent may abort after upgrade
+
+**Description**
+
+After upgrading the system, running a workflow containing a Kafka Batch Collector agent could result in a ClassNotFoundException, causing the workflow to abort.
+
+**Resolution**
+
+The code has been updated to correctly handle configurations created in older versions of the product, preventing the exception and allowing the workflow to run as expected.
+
+9.4.0.2
+
+49212
+
+XE-19077
+
+SAP CC  
+Workflow Engine
+
+The real-time workflow contains an SAP CC Notification agent that cannot be stopped
+
+**Description**
+
+When you try to stop the workflow containing an SAP CC Notification agent, the workflow would continue running.
+
+**Resolution**
+
+The issue is fixed where the workflow now stops.

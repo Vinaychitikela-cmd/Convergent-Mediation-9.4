@@ -1,0 +1,1 @@
+The UI Builder Component UDRs contain UDR types for the following UI components.

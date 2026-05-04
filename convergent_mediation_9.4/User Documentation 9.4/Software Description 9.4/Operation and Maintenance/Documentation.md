@@ -1,0 +1,1 @@
+The MediationZone Desktop GUI provides on-line user documentation covering operation and configuration of all agents, terminology, installation instructions, system administrator’s guide, etc. The documentation is in English and is also available in PDF format.

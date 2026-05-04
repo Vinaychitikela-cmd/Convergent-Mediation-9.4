@@ -1,0 +1,1 @@
+This section covers post-installation steps that are required when using a platform database. It includes the following subsections:
